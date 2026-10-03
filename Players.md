@@ -1,10 +1,14 @@
 # Players
 
-Heavy Inventories makes the contents of your inventory affect how you move. Tools, building materials, armor, and supplies all add to your load. The weights are balanced for Minecraft, so they aren't intended to match real-world measurements.
+Heavy Inventories makes the contents of your inventory affect how you move. Tools, building materials, armor, and
+supplies all add to your load. The weights are balanced for Minecraft, so they aren't intended to match real-world
+measurements.
 
-Hover over an item to see its weight. The ring behind your XP level fills as you approach your carrying capacity: green below 90%, yellow from 90%, and red at 100% or more.
+Hover over an item to see its weight. The ring behind your XP level fills as you approach your carrying capacity: green
+below 90%, yellow from 90%, and red at 100% or more.
 
-You start with a capacity of **1,000 pounds** under the default settings. A server or modpack can change both the capacity and the item weights.
+You start with a capacity of **1,000 pounds** under the default settings. A server or modpack can change both the
+capacity and the item weights.
 
 - [Installation](Installation) — required mods and joining a server.
 - [Carrying weight](Carrying-weight) — inventory, containers, movement, hunger, and fall damage.
@@ -12,4 +16,5 @@ You start with a capacity of **1,000 pounds** under the default settings. A serv
 - [Elytra flight](Elytra-flight) — flying with a load and using Soaring.
 - [Display and tooltips](Display-and-tooltips) — change units, move the ring, or show numbers instead.
 
-To see the rules for your current world, open `/heavyinventories config server`. You can read the settings without being an operator.
+To see the rules for your current world, open `/heavyinventories config server`. You can read the settings without being
+an operator.
