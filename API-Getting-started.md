@@ -6,32 +6,68 @@ implementation classes.
 
 ## Add the API to your project
 
-Use the API jar built from the same HI version you run. For this guide, that is **4.263.0.0-rc.2**, Minecraft **26.3**,
-and **Java 25**.
+The Maven repository is `https://maven.iso2t.com/releases`, named `iso2t`. The API uses
+`com.iso2t.heavyinventories:api:<api_version>`, following the same convention as EasyConfig.
+For this branch, both the API and mod versions are **4.263.0.0-rc.2**, for **Minecraft 26.3 / Java 25**.
+The API has its own `api_version` property, so future API and mod versions need not match.
 
-From an HI checkout, run `gradlew.bat :api:build :fabric:build :neoforge:build` on Windows, or the equivalent
-`./gradlew` command on Linux or macOS. The API artifact is
-`api/build/libs/heavyinventories-api-26.3-4.263.0.0-rc.2.jar`.
-
-Copy it into your consuming project's `libs` directory. In the module containing your shared integration code, add a
-compile-only dependency. For a Groovy Gradle build:
+Once this candidate has been published, add the repository and a compile-only dependency in the module containing
+your shared integration code. In a Groovy Gradle build:
 
 ```groovy
+repositories {
+    maven {
+        name = 'iso2t'
+        url = 'https://maven.iso2t.com/releases'
+        content { includeGroup 'com.iso2t.heavyinventories' }
+    }
+}
+
 dependencies {
-    compileOnly files('libs/heavyinventories-api-26.3-4.263.0.0-rc.2.jar')
+    compileOnly 'com.iso2t.heavyinventories:api:4.263.0.0-rc.2'
 }
 ```
 
-The path is relative to that Gradle module. Attach the matching sources jar in your IDE if you want to browse the
-contracts. Your project must already supply the Minecraft 26.3 development classes.
+These are the configured coordinates; configuring publishing does not upload the candidate. Before its first
+publication, build HI locally with `gradlew.bat build publishToMavenLocal` (or `./gradlew` on Linux/macOS) and add
+`mavenLocal()` to the consuming project's repositories. That lets you test the same coordinates without a remote upload.
+Alternatively, use `compileOnly files('libs/heavyinventories-api-4.263.0.0-rc.2.jar')` with a copy from
+`api/build/libs`.
 
-For runtime testing, put the matching **Fabric or NeoForge HI mod jar** in your development run's `mods` directory,
-along with HI's required dependencies from [installation](Installation). Use your project's configured run directory; it
-may be named `run` or `runs/client`. Repeat for a dedicated server when testing gameplay integrations.
+Your development project must already supply Minecraft 26.3 classes. The standalone API has Minecraft types in its
+signatures; it is not a general Java library that can run without Minecraft.
 
-**Do not put the API jar in `mods`, shade it, or include it in a jar-in-jar dependency.** HI's loader jars already
-contain the API classes. The API jar supplies compile-time types, not a standalone mod. There are no published Maven
-coordinates to add yet.
+## Add HI to the development runtime
+
+Use the loader artifact matching your Minecraft version. For the 26.3 Loom and ModDevGradle setups, add this dependency
+to the appropriate loader module. These loader jars already include the API classes:
+
+```groovy
+// Fabric module
+dependencies {
+    implementation('com.iso2t.heavyinventories:heavyinventories-fabric-26.3:4.263.0.0-rc.2') {
+        transitive = false
+    }
+}
+```
+
+```groovy
+// NeoForge module
+dependencies {
+    implementation('com.iso2t.heavyinventories:heavyinventories-neoforge-26.3:4.263.0.0-rc.2') {
+        transitive = false
+    }
+}
+```
+
+Add the `iso2t` repository in those modules too. With these non-transitive dependencies, configure Fabric API and
+EasyConfig explicitly as described in [installation](Installation). Alternatively, put the built HI loader jar and
+its dependencies in your development run's `mods` directory. Use your project's configured run directory, which may
+be named `run` or `runs/client`, and set up a dedicated-server run when testing gameplay integrations.
+
+Use the standalone API in shared code and the actual HI mod in loader runs. Don't add both artifacts as runtime
+libraries. **Do not put the API jar in `mods`, shade it, or include it in a jar-in-jar dependency.** Sources and
+Javadoc classifiers are available for IDE navigation but are not installable mods.
 
 ## Write a common plugin
 
@@ -50,19 +86,15 @@ import net.minecraft.world.item.Items;
 
 @HIPlugin
 public final class ExpeditionPlugin implements HeavyInventoriesPlugin {
-    @Override
-    public Identifier id() {
-        return Identifier.fromNamespaceAndPath("expedition", "weights");
-    }
+	@Override
+	public Identifier id () {
+		return Identifier.fromNamespaceAndPath("expedition", "weights");
+	}
 
-    @Override
-    public void register(PluginRegistration registration) {
-        registration.capacity(
-            Identifier.fromNamespaceAndPath("expedition", "chestplate_capacity"),
-            player -> player.getItemBySlot(EquipmentSlot.CHEST)
-                .is(Items.NETHERITE_CHESTPLATE) ? 125 : 0
-        );
-    }
+	@Override
+	public void register (PluginRegistration registration) {
+		registration.capacity(Identifier.fromNamespaceAndPath("expedition", "chestplate_capacity"), player -> player.getItemBySlot(EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE) ? 125 : 0);
+	}
 }
 ```
 

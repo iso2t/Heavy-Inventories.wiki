@@ -5,8 +5,9 @@ integrating its weight display with your HUD. Integrations live in your mod and 
 and NeoForge use the same API classes.
 
 These guides describe **4.263.0.0-rc.2 for Minecraft 26.3**, using Java 25. The API is part of this release candidate;
-don't assume these entry points exist in older HI releases. Maven publishing is not configured
-yet. [Getting started](API-Getting-started) covers building and using the local API jar.
+don't assume these entry points exist in older HI releases. [Getting started](API-Getting-started) covers the iso2t
+Maven coordinates, local testing before publication,
+and the API and loader dependencies.
 
 ## Choose an integration
 

@@ -26,7 +26,7 @@ The repository's [runtime test guide](https://github.com/iso2t/Heavy-Inventories
 opt-in gameplay scenarios and log checks. Use disposable worlds: those tests change inventories, settings, permissions,
 and fixture datapacks. Dedicated test servers require you to accept Minecraft's EULA.
 
-When editing the developer wiki, run `:api:compileWikiExamplesJava` with the wiki checked out. It compiles the actual
+When editing the developer wiki, run `:tests:compileWikiExamplesJava` with the wiki checked out. It compiles the actual
 Java examples against the API jar and Minecraft. Keep examples as complete classes with imports, and update the sidebar
 when adding a page.
 

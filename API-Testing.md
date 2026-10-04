@@ -86,8 +86,9 @@ The repository includes API-only consumer fixtures for registration, queries, pr
 behavior. `gradlew.bat build` compiles those fixtures, runs unit tests, and checks production jars. It does not launch
 Minecraft.
 
-With the wiki checkout present, run `gradlew.bat :api:compileWikiExamplesJava` to compile the Java blocks from these API
-pages against the API jar and Minecraft alone. The generated examples stay under `api/build`; they are not included in
+With the wiki checkout present, run `gradlew.bat :tests:compileWikiExamplesJava` to compile the Java blocks from these
+API
+pages against the API jar and Minecraft alone. The generated examples stay under `tests/build`; they are not included in
 release artifacts. This checks the actual documented source rather than a separate copy.
 
 The [runtime test guide](https://github.com/iso2t/Heavy-Inventories/blob/26.3/tests/README.md) describes packaged
