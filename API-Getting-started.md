@@ -86,6 +86,7 @@ import net.minecraft.world.item.Items;
 
 @HIPlugin
 public final class ExpeditionPlugin implements HeavyInventoriesPlugin {
+
 	@Override
 	public Identifier id () {
 		return Identifier.fromNamespaceAndPath("expedition", "weights");
@@ -95,6 +96,7 @@ public final class ExpeditionPlugin implements HeavyInventoriesPlugin {
 	public void register (PluginRegistration registration) {
 		registration.capacity(Identifier.fromNamespaceAndPath("expedition", "chestplate_capacity"), player -> player.getItemBySlot(EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE) ? 125 : 0);
 	}
+
 }
 ```
 

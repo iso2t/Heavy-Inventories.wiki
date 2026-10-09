@@ -119,6 +119,7 @@ import com.iso2t.heavyinventories.api.client.HudLayout;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public final class LoadBar implements HudIntegration {
+
 	@Override
 	public HudLayout layout (HudContext context, HudElement element, HudLayout original) {
 		return new HudLayout(new HudBounds(12, 12, 72, 6), true, 0);
@@ -142,6 +143,7 @@ public final class LoadBar implements HudIntegration {
 		int width = (int) Math.round(Math.clamp(load, 0, 1) * bounds.width());
 		graphics.fill(x, y, x + width, y + bounds.height(), color);
 	}
+
 }
 ```
 
